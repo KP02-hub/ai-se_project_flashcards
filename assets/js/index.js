@@ -2,6 +2,7 @@ import { renderDeckView } from "./deck-view.js";
 import { decks, getDeckByID } from "./decks.js";
 import { hexToString } from "./colors.js";
 import { renderCarouselView } from "./carousel.js";
+import { disableSubmitBtn } from "./new-deck-view.js";
 
 const deckTemplate = document.querySelector("#deck-template");
 const deckList = document.querySelector(".decks__list");
@@ -50,6 +51,7 @@ function router() {
     homeSection.hidden = false;
   } else if (hash === "new-deck" || hash === "new-deck-view") {
     newDeckSection.hidden = false;
+    disableSubmitBtn();
   } else if (hash.startsWith("deck/")) {
     const deck = getDeckByID(hash.slice(5));
     if (deck) {
