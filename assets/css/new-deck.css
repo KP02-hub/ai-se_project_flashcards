@@ -66,3 +66,41 @@
   color: #626262;
   cursor: not-allowed;
 }
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 60%);
+}
+
+.modal_visible {
+  display: flex;
+}
+
+.modal__content {
+  width: min(100%, 480px);
+  padding: 28px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+}
+
+.modal__title {
+  margin-top: 0;
+}
+
+.modal__error {
+  line-height: 1.5;
+}
+
+.modal__close {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
