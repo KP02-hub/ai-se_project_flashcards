@@ -1,4 +1,5 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
+import { addDeck } from "./api.js";
 
 const form = document.querySelector("#new-deck-form");
 const submitBtn = form.querySelector('button[type="submit"]');
@@ -8,22 +9,33 @@ const errorCloseBtn = errorModal.querySelector(".modal__close");
 const errorMessageEl = errorModal.querySelector(".modal__error");
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 
-function slugify(str) {
-  return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-}
-
+/**
+ * Normalizes a selected color to a supported hex value.
+ * @param {string} color - Requested color.
+ * @returns {string} A six-digit hex color.
+ */
 function normalizeColor(color) {
   if (!color) return "#64d583";
   const hex = color.startsWith("#") ? color.slice(1) : color;
   return HEX_DIGITS.test(hex) ? "#" + hex.toLowerCase() : "#64d583";
 }
 
+/**
+ * Validates a new deck name.
+ * @param {unknown} name - Candidate name.
+ * @returns {string|null} The name if valid, otherwise null.
+ */
 function validateName(name) {
   return typeof name === "string" && name.length >= 2 && name.length <= 80
     ? name
     : null;
 }
 
+/**
+ * Parses JSON entered in the new deck form.
+ * @param {string} jsonString - Text from the form.
+ * @returns {any|null} Parsed data or null for invalid JSON.
+ */
 function parseJSON(jsonString) {
   try {
     return JSON.parse(jsonString);
@@ -32,7 +44,12 @@ function parseJSON(jsonString) {
   }
 }
 
-function showError(message) {
+/**
+ * Displays an error message in the modal.
+ * @param {unknown} message - Error to display.
+ * @returns {void}
+ */
+export function showError(message) {
   errorMessageEl.textContent = message;
   errorModal.classList.add("modal_visible");
   errorCloseBtn.focus();
@@ -43,6 +60,10 @@ errorCloseBtn.addEventListener("click", () => {
   submitBtn.focus();
 });
 
+/**
+ * Enables the new deck submit button when its view opens.
+ * @returns {void}
+ */
 export function disableSubmitBtn() {
   submitBtn.disabled = false;
 }
@@ -71,7 +92,14 @@ form.addEventListener("submit", (evt) => {
     return;
   }
 
-  const id = slugify(jsonData.name) + "-" + Date.now();
-  decks.push({ id, color: colorValue, name: jsonData.name, cards: jsonData.cards });
-  window.location.hash = "deck/" + id;
+  submitBtn.disabled = true;
+  addDeck({ color: colorValue, name: jsonData.name, cards: jsonData.cards })
+    .then((newDeck) => {
+      fetchedDecks.push(newDeck);
+      window.location.hash = "deck/" + newDeck._id;
+    })
+    .catch(showError)
+    .finally(() => {
+      submitBtn.disabled = false;
+    });
 });

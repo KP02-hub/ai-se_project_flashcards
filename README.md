@@ -6,10 +6,10 @@ A study app built during TripleTen's AI Software Engineering program. It display
 
 - Browse decks with their names, colors, and card counts.
 - Open a deck, move between its cards, and flip a card to see the other side.
-- Remove a deck from the current page.
-- Navigate between the deck list and carousel using URL hashes. Unknown routes show a 404 message.
-
-The New Deck button is present in the interface but does not create a deck yet. Removing a deck affects the current page only.
+- Load decks from the remote Flashcards API so they remain available after a reload.
+- Create a deck from JSON and delete a deck on the server.
+- Display API and validation errors in a modal.
+- Navigate between the deck list, About page, and carousel using URL hashes. Unknown routes show a 404 message.
 
 The home and open-deck views use a responsive grid. On smaller screens the main actions stay within reach, and the practice controls move below the card.
 
@@ -21,7 +21,8 @@ The home and open-deck views use a responsive grid. On smaller screens the main 
 
 - HTML for the page structure and card template
 - CSS and BEM class names for the layout and visual states
-- JavaScript modules for deck data, routing, and carousel interactions
+- JavaScript modules for API requests, routing, and carousel interactions
+- JSDoc comments for the main functions and API contracts
 
 ## Run locally
 

@@ -11,10 +11,20 @@ let activeDeck = null;
 let currentIndex = 0;
 let showingQuestion = true;
 
+/**
+ * Builds the carousel title for the active card.
+ * @param {Object} deck - Active deck.
+ * @param {number} index - Active card index.
+ * @returns {string} Display title.
+ */
 function getCarouselTitleString(deck, index) {
   return `${deck.name} · ${index + 1}/${deck.cards.length}`;
 }
 
+/**
+ * Updates the visible carousel card and controls.
+ * @returns {void}
+ */
 function updateDisplay() {
   if (!activeDeck || !activeDeck.cards.length) return;
   const card = activeDeck.cards[currentIndex];
@@ -27,6 +37,11 @@ function updateDisplay() {
   rightButton.classList.toggle("carousel__btn_disabled", rightButton.disabled);
 }
 
+/**
+ * Opens the carousel for a deck.
+ * @param {Object} deck - Deck to practice.
+ * @returns {void}
+ */
 export function renderCarouselView(deck) {
   activeDeck = deck;
   currentIndex = 0;

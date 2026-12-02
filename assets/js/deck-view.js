@@ -2,6 +2,12 @@ const section = document.querySelector("#open-deck");
 const template = document.querySelector("#flashcard-template");
 const list = section.querySelector(".decks__list");
 
+/**
+ * Creates an interactive flashcard element.
+ * @param {Object} card - Question and answer data.
+ * @param {Object} deck - Parent deck.
+ * @returns {HTMLElement} The card element.
+ */
 function createCard(card, deck) {
   const element = template.content.firstElementChild.cloneNode(true);
   const title = element.querySelector(".deck__title");
@@ -17,8 +23,13 @@ function createCard(card, deck) {
   return element;
 }
 
+/**
+ * Renders every card in the selected deck.
+ * @param {Object} deck - Deck to display.
+ * @returns {void}
+ */
 export function renderDeckView(deck) {
   section.querySelector(".decks__title").textContent = deck.name;
-  section.querySelector(".decks__practice").href = "#carousel/" + deck.id;
+  section.querySelector(".decks__practice").href = "#carousel/" + deck._id;
   list.replaceChildren(...deck.cards.map(card => createCard(card, deck)));
 }
