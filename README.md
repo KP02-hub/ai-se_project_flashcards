@@ -40,7 +40,8 @@ Visit http://localhost:8000/ in your browser. A current browser and Python 3 are
 - `assets/css/style.css` contains the styles.
 - `assets/js/index.js` renders decks and handles navigation.
 - `assets/js/carousel.js` handles the carousel.
-- `assets/js/decks.js` contains the sample deck data.
+- `assets/js/api.js` handles requests to the remote Flashcards API.
+- `assets/js/decks.js` caches decks fetched from the API and looks them up by ID.
 
 ## Deployed site
 
