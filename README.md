@@ -15,7 +15,9 @@ The home and open-deck views use a responsive grid. On smaller screens the main 
 
 ## Project Pitch Video
 
-[Watch the Flash Cards project pitch](https://drive.google.com/file/d/1ViwVXOO-UcHb1H_sXVqMW6w4IJRMRVG8/view)
+[Watch the Sprint 6 API requests pitch (2 min 42 sec)](https://drive.google.com/file/d/11HA53D-3KYyr-sIPElzI5OV-Brjf74Ie/view)
+
+[Watch the earlier Flash Cards project pitch](https://drive.google.com/file/d/1ViwVXOO-UcHb1H_sXVqMW6w4IJRMRVG8/view)
 
 ## Technologies used
 
